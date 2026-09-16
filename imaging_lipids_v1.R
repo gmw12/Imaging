@@ -6,10 +6,10 @@ working_dir <- "/mnt/RawData/11493/"
 
 # Positive-mode run. For negative mode, swap both file names for their
 # "*_neg_*" counterparts.
-image_file_name <- "lipid_pos_result.csv"    # detected imaging features: m/z + CCS (no name/intensity)
-id_file_name    <- "lipid_pos_091526.csv"    # lipid library: name/adduct/formula + predicted m/z + CCS
+image_file_name <- "lipid_neg_result.csv"    # detected imaging features: m/z + CCS (no name/intensity)
+id_file_name    <- "lipid_neg_091526.csv"    # lipid library: name/adduct/formula + predicted m/z + CCS
 
-output_file_name <- "image_lipid_matches_gw.csv"
+output_file_name <- "image_lipid_neg_matches_gw.csv"
 
 image_path <- file.path(working_dir, image_file_name)
 id_path <- file.path(working_dir, id_file_name)

@@ -4,16 +4,16 @@ library(readxl)
 # ---- CONFIG ----
 working_dir <- "/mnt/RawData/Bruker/brain_pep_timsoff_700-3200_080726/"
 
-image_file_name   <- "brain_pep_features_081126.csv"
-id_file_name   <- "20260811_101229_11452_Shonai_080726_Report.tsv"
+image_file_name   <- "casein_QC.csv"
+id_file_name   <- "casein.tsv"
 
-output_file_name <- "image_matches.csv"
+output_file_name <- "image_matches_gw.csv"
 
 image_path <- file.path(working_dir, image_file_name)
 id_path <- file.path(working_dir, id_file_name)
 output_path <- file.path(working_dir, output_file_name)
 
-mass_tol_ppm         <- 5    # tolerance for matching image m/z to candidate peptide m/z
+mass_tol_ppm         <- 10    # tolerance for matching image m/z to candidate peptide m/z
 min_intensity_id     <- 10000  # minimum id_dt avg_intensity for a peptide to be considered
 min_intensity_image  <- 10   # minimum image_dt Intensity [Regions] for a feature to be considered
 
@@ -134,3 +134,4 @@ setorder(image_matches_dt, feature_id, abs_mass_error_ppm, na.last = TRUE)
 
 # ---- WRITE ----
 fwrite(image_matches_dt, output_path)
+
